@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculateur d'Aire</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 50px;
+            background-color: #f4f4f9;
+        }
+        .container {
+            max-width: 400px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        select, input {
+            width: 100%;
+            padding: 8px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .inputs-flex {
+            display: none;
+        }
+        #resultat {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #e2f0d9;
+            border: 1px solid #b5d5a5;
+            border-radius: 4px;
+            font-weight: bold;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Calculateur d'Aire</h2>
+    
+    <div class="form-group">
+        <label for="figure">Choisir une figure :</label>
+        <select id="figure" onchange="changerFormulaire()">
+            <option value="">-- Sélectionner --</option>
+            <option value="rectangle">Rectangle</option>
+            <option value="triangle">Triangle</option>
+            <option value="cercle">Cercle</option>
+            <option value="trapeze">Trapèze</option>
+        </select>
+    </div>
+
+    <div id="champs-rectangle" class="inputs-flex">
+        <div class="form-group">
+            <label for="rect-largeur">Largeur :</label>
+            <input type="number" id="rect-largeur" step="any" min="0">
+        </div>
+        <div class="form-group">
+            <label for="rect-longueur">Longueur :</label>
+            <input type="number" id="rect-longueur" step="any" min="0">
+        </div>
+    </div>
+
+    <div id="champs-triangle" class="inputs-flex">
+        <div class="form-group">
+            <label for="tri-base">Base :</label>
+            <input type="number" id="tri-base" step="any" min="0">
+        </div>
+        <div class="form-group">
+            <label for="tri-hauteur">Hauteur :</label>
+            <input type="number" id="tri-hauteur" step="any" min="0">
+        </div>
+    </div>
+
+    <div id="champs-cercle" class="inputs-flex">
+        <div class="form-group">
+            <label for="cercle-rayon">Rayon :</label>
+            <input type="number" id="cercle-rayon" step="any" min="0">
+        </div>
+    </div>
+
+    <div id="champs-trapeze" class="inputs-flex">
+        <div class="form-group">
+            <label for="trap-base-p">Petite Base (a) :</label>
+            <input type="number" id="trap-base-p" step="any" min="0">
+        </div>
+        <div class="form-group">
+            <label for="trap-base-g">Grande Base (b) :</label>
+            <input type="number" id="trap-base-g" step="any" min="0">
+        </div>
+        <div class="form-group">
+            <label for="trap-hauteur">Hauteur (h) :</label>
+            <input type="number" id="trap-hauteur" step="any" min="0">
+        </div>
+    </div>
+
+    <button onclick="calculerAire()">Calculer l'aire</button>
+
+    <div id="resultat"></div>
+</div>
+
+<script>
+    // Affiche uniquement les champs correspondant à la figure sélectionnée
+    function changerFormulaire() {
+        const figure = document.getElementById('figure').value;
+        
+        // Masquer tous les blocs d'input
+        const blocs = document.querySelectorAll('.inputs-flex');
+        blocs.forEach(bloc => bloc.style.display = 'none');
+        
+        // Masquer le résultat précédent
+        document.getElementById('resultat').style.display = 'none';
+
+        // Afficher le bon bloc
+        if (figure) {
+            document.getElementById('champs-' + figure).style.display = 'block';
+        }
+    }
+
+    // Effectue le calcul selon la figure et la formule mathématique associée
+    function calculerAire() {
+        const figure = document.getElementById('figure').value;
+        const divResultat = document.getElementById('resultat');
+        let aire = 0;
+
+        if (!figure) {
+            alert("Veuillez sélectionner une figure géométrique.");
+            return;
+        }
+
+        if (figure === 'rectangle') {
+            const largeur = parseFloat(document.getElementById('rect-largeur').value);
+            const longueur = parseFloat(document.getElementById('rect-longueur').value);
+            if (isNaN(largeur) || isNaN(longueur)) return alert("Remplissez tous les champs.");
+            aire = largeur * longueur;
+        } 
+        
+        else if (figure === 'triangle') {
+            const base = parseFloat(document.getElementById('tri-base').value);
+            const hauteur = parseFloat(document.getElementById('tri-hauteur').value);
+            if (isNaN(base) || isNaN(hauteur)) return alert("Remplissez tous les champs.");
+            aire = (base * hauteur) / 2;
+        } 
+        
+        else if (figure === 'cercle') {
+            const rayon = parseFloat(document.getElementById('cercle-rayon').value);
+            if (isNaN(rayon)) return alert("Remplissez tous les champs.");
+            aire = Math.PI * Math.pow(rayon, 2);
+        } 
+        
+        else if (figure === 'trapeze') {
+            const a = parseFloat(document.getElementById('trap-base-p').value);
+            const b = parseFloat(document.getElementById('trap-base-g').value);
+            const h = parseFloat(document.getElementById('trap-hauteur').value);
+            if (isNaN(a) || isNaN(b) || isNaN(h)) return alert("Remplissez tous les champs.");
+            aire = ((a + b) * h) / 2;
+        }
+
+        // Affichage du résultat arrondi à deux décimales
+        divResultat.innerHTML = "L'aire de la figure est : " + aire.toFixed(2);
+        divResultat.style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
